@@ -1,0 +1,92 @@
+{
+  "openapi": "3.1.0",
+  "info": {
+    "title": "Hisse Grafik API",
+    "description": "BIST hisse senetlerinin TradingView mum grafiklerini otomatik screenshot alır",
+    "version": "1.0.0"
+  },
+  "servers": [
+    {
+      "url": "https://BURAYA-RAILWAY-URL-YAZ.railway.app",
+      "description": "Grafik API sunucusu"
+    }
+  ],
+  "paths": {
+    "/grafik": {
+      "get": {
+        "operationId": "hisseGrafiginiAl",
+        "summary": "BIST hissesinin mum grafiğini screenshot olarak al",
+        "description": "TradingView'den belirtilen BIST hissesinin mum grafiğini PNG formatında base64 olarak döner. Güncel grafik, belirli tarih veya dönem seçenekleri desteklenir.",
+        "parameters": [
+          {
+            "name": "sembol",
+            "in": "query",
+            "required": true,
+            "description": "BIST hisse kodu. Örnekler: THYAO, ASELS, EREGL, GARAN, SASA, BIMAS",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "aralik",
+            "in": "query",
+            "required": false,
+            "description": "Mum zaman aralığı. Seçenekler: 1dk, 3dk, 5dk, 10dk, 15dk, 30dk, 1s, gunluk. Varsayılan: 5dk",
+            "schema": { "type": "string", "default": "5dk" }
+          },
+          {
+            "name": "tarih",
+            "in": "query",
+            "required": false,
+            "description": "Belirli bir tarihin grafiği için YYYY-MM-DD formatında tarih. Örnek: 2024-06-04",
+            "schema": { "type": "string" }
+          },
+          {
+            "name": "donem",
+            "in": "query",
+            "required": false,
+            "description": "Zaman dilimi görünümü için: 1hafta, 1ay, 3ay, 6ay, 1yil",
+            "schema": { "type": "string" }
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Grafik başarıyla alındı",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "success": { "type": "boolean" },
+                    "sembol": { "type": "string" },
+                    "aralik": { "type": "string" },
+                    "tarih": { "type": "string" },
+                    "donem": { "type": "string" },
+                    "kaynak": { "type": "string" },
+                    "image_base64": {
+                      "type": "string",
+                      "description": "PNG grafiğinin base64 kodlaması"
+                    },
+                    "image_data_uri": {
+                      "type": "string",
+                      "description": "Data URI formatında görsel"
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "400": { "description": "Hatalı parametre" },
+          "500": { "description": "Sunucu hatası" }
+        }
+      }
+    },
+    "/saglik": {
+      "get": {
+        "operationId": "saglikKontrol",
+        "summary": "API sağlık kontrolü",
+        "responses": {
+          "200": { "description": "Servis aktif" }
+        }
+      }
+    }
+  }
+}
